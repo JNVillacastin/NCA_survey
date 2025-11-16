@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ROCI-II Form C (Friends) — Vibrant Modern</title>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<style>
+  :root{
+    --bg: #fffafc;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --text: #0f172a;
+    --accent1: #a78bfa;
+    --accent2: #60a5fa;
+    --accent3: #7dd3fc;
+    --accent-grad: linear-gradient(90deg, #a78bfa 0%, #7dd3fc 50%, #60a5fa 100%);
+    --success: #34d399;
+    --shadow: 0 10px 30px rgba(16,24,40,0.08);
+    --radius: 14px;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, #fffafc 0%, #f0f9ff 100%);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  .wrap{
+    max-width:1000px;
+    margin:28px auto;
+    padding:20px;
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+    margin-bottom:18px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{ transform:translateY(-3px); box-shadow:0 18px 40px rgba(16,24,40,0.08); }
+
+  header h1{ margin:0; font-size:22px; letter-spacing:-0.2px; }
+  header p.lead{ color:var(--muted); margin-top:8px; margin-bottom:0; }
+
+  .intro-actions { margin-top:18px; display:flex; gap:12px; align-items:center; }
+  .btn{
+    background:transparent;
+    border:none;
+    padding:10px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:700;
+    color:white;
+    box-shadow: 0 6px 18px rgba(99,102,241,0.14);
+    background: var(--accent-grad);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:active{ transform:translateY(1px); }
+  .btn.secondary{
+    background:transparent;
+    color:var(--accent2);
+    border:1px solid rgba(96,165,250,0.14);
+    box-shadow:none;
+    font-weight:600;
+  }
+
+  /* Progress bar section */
+  .progress-bar {
+    position:relative;
+    width:100%;
+    height:14px;
+    background: rgba(96,165,250,0.12);
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background: linear-gradient(90deg, rgba(167,139,250,0.95), rgba(125,211,252,0.95));
+    transition: width .45s cubic-bezier(.2,.9,.2,1);
+  }
+
+  .dots { display:flex; gap:8px; align-items:center; }
+  .dot {
+    width:10px; height:10px; border-radius:99px; background:rgba(15,23,42,0.06);
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.04);
+    transition: all .25s ease;
+  }
+  .dot.active {
+    width:28px; background:var(--accent-grad); box-shadow: 0 6px 14px rgba(125,211,252,0.18);
+  }
+
+  .question { margin-bottom:18px; }
+  .q-text{ font-weight:700; margin-bottom:8px; }
+  .scale-row {
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+  .scale-row label{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:10px 8px;
+    border-radius:10px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(246,252,255,0.9));
+    border:1px solid rgba(15,23,42,0.04);
+    cursor:pointer;
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    user-select:none;
+  }
+  .scale-row input{ display:block; margin-bottom:8px; }
+  .scale-row input:checked + div { 
+    transform:translateY(-6px); 
+    box-shadow: 0 10px 24px rgba(99,102,241,0.12);
+    background: linear-gradient(90deg, rgba(167,139,250,0.12), rgba(125,211,252,0.12));
+    border: 1px solid rgba(96,165,250,0.22);
+  }
+  .scale-sub{ display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:8px; padding:0 6px; }
+
+  .nav-row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:8px; }
+
+  #resultsChart { width:100%; height:420px; display:block; margin-top:10px; }
+  .results-grid { display:grid; grid-template-columns: 1fr 320px; gap:18px; align-items:start; }
+  .results-text p { margin:8px 0; color:var(--muted); line-height:1.4; }
+  .style-interpret { background:linear-gradient(180deg, rgba(125,211,252,0.06), rgba(167,139,250,0.04)); padding:12px; border-radius:10px; color:var(--text); }
+
+  @media (max-width:880px){
+    .results-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- INTRO CARD -->
+    <div class="card" id="page-1">
+      <header>
+        <h1>Rahim's (1983) Conflict Inventory</h1>
+        <p class="lead">This short survey measures how you typically handle conflict with friends. Please answer honestly based on recent experiences.</p>
+      </header>
+
+      <div style="margin-top:14px;">
+        <p><strong>Instructions:</strong> For each statement, choose the response that best describes you.</p>
+        <p style="color:var(--muted)">Estimated time: ~5 minutes</p>
+
+        <div class="intro-actions">
+          <button class="btn" onclick="nextPage()">Start Survey</button>
+        </div>
+<p style="margin-top:18px; font-size:12px; color:var(--muted); line-height:1.45;">
+  Rahim, M. A. (1983). <em>A measure of styles of handling interpersonal conflict.</em> 
+  <em>The Academy of Management Journal, 26</em>(2), 368–376. https://doi.org/10.2307/255985
+</p>
+      </div>
+    </div>
+
+    <!-- QUESTION PAGES -->
+    <div id="page-area"></div>
+
+    <!-- NAV CARD (updated layout with long bar) -->
+    <div class="card" id="nav" style="display:none;">
+
+      <div style="width:100%; margin-bottom:18px;">
+        <div style="font-weight:700; margin-bottom:8px;">Survey Progress</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="color:var(--muted); font-weight:600" id="pageLabel">Page 1 of 8</div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn secondary" id="backBtn" onclick="prevPage()">Back</button>
+          <button class="btn" id="nextBtn" onclick="nextPage()">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS CARD -->
+    <div class="card" id="resultsCard" style="display:none;">
+      <h1>Your Conflict Style Results</h1>
+      <p class="lead">The radar chart below shows your average scores (1–5) for each conflict style when interacting with friends.</p>
+
+      <div class="results-grid" style="margin-top:14px;">
+        <div><canvas id="resultsChart"></canvas></div>
+
+        <div>
+          <div class="card style-interpret">
+            <h3>Interpretation</h3>
+            <div id="numericScores" style="margin-bottom:12px;"></div>
+            <div id="dominantStyle" style="font-weight:800; color:var(--accent2); margin-bottom:8px;"></div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div class="card">
+              <h4>Style descriptions</h4>
+              <div style="color:var(--muted); line-height:1.45;">
+                <p><strong>Collaborating:</strong> Seek mutually beneficial solutions.</p>
+                <p><strong>Accommodating:</strong> Prioritize harmony over own needs.</p>
+                <p><strong>Competing:</strong> Assert strongly for your own goals.</p>
+                <p><strong>Avoiding:</strong> Withdraw or delay addressing conflict.</p>
+                <p><strong>Compromising:</strong> Aim for balanced give-and-take.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+<script>
+/* QUESTIONS */
+const ITEMS = [
+"I try to investigate an issue with my friends to find a solution acceptable to us.",
+"I generally try to satisfy the needs of my friends.",
+"I attempt to avoid being 'put on the spot' and try to keep my conflict with my friends to myself.",
+"I try to integrate my ideas with those of my friends to come up with a decision jointly.",
+"I try to work with my friends to find a solution to a problem that satisfies our expectations.",
+"I usually avoid open discussion of my differences with my friends.",
+"I try to find a middle course to resolve an impasse.",
+"I use my influence to get my ideas accepted.",
+"I use my authority to make a decision in my favor.",
+"I usually accommodate the wishes of my friends.",
+"I give in to the wishes of my friends.",
+"I exchange accurate information with my friends to solve a problem together.",
+"I usually allow concessions to my friends.",
+"I usually propose a middle ground for breaking deadlocks.",
+"I negotiate with my friends so that a compromise can be reached.",
+"I try to stay away from disagreement with my friends.",
+"I avoid an encounter with my friends.",
+"I use my expertise to make a decision in my favor.",
+"I often go along with the suggestions of my friends.",
+"I use 'give and take' so that a compromise can be made.",
+"I am generally firm in pursuing my side of the issue.",
+"I try to bring all our concerns out in the open so that the issues can be resolved.",
+"I collaborate with my friends to come up with decisions acceptable to us.",
+"I try to satisfy the expectations of my friends.",
+"I sometimes use my power to win a competitive situation.",
+"I try to keep my disagreement with my friends to myself in order to avoid hard feelings.",
+"I try to avoid unpleasant exchanges with my friends.",
+"I try to work with my friends for a proper understanding of a problem."
+];
+
+const SCORING = {
+  "Collaborating":  [1,4,5,12,22,23,28],
+  "Accommodating":  [2,10,11,13,19,24],
+  "Competing":      [8,9,18,21,25],
+  "Avoiding":       [3,6,16,17,26,27],
+  "Compromising":   [7,14,15,20]
+};
+
+const PAGE_SIZE = 5;
+const totalPages = Math.ceil(ITEMS.length / PAGE_SIZE) + 1;
+let currentPage = 1;
+let responses = {};
+let pageCountForDots = totalPages - 1;
+
+const pageArea = document.getElementById('page-area');
+
+function buildPages(){
+  let qPageIndex = 0;
+  for(let page = 2; page <= totalPages; page++){
+    const start = qPageIndex * PAGE_SIZE;
+    const slice = ITEMS.slice(start, start + PAGE_SIZE);
+    const pageDiv = document.createElement('div');
+    pageDiv.className = 'card';
+    pageDiv.id = `page-${page}`;
+    pageDiv.style.display = 'none';
+
+    let inner = `
+      <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+        <div style="font-weight:800">Questions</div>
+        <div style="color:var(--muted)">Page ${page-1} of ${pageCountForDots}</div>
+      </div>`;
+
+    slice.forEach((q, idx) => {
+      const globalIdx = start + idx + 1;
+      inner += `
+        <div class="question" data-q="${globalIdx}">
+          <div class="q-text"><strong>${globalIdx}.</strong> ${q}</div>
+          <div class="scale-row">
+            ${[1,2,3,4,5].map(n=>`
+              <label><input type="radio" name="q${globalIdx}" value="${n}"><div>${n}</div></label>
+            `).join('')}
+          </div>
+          <div class="scale-sub">
+            <span>Strongly Disagree</span>
+            <span>Disagree</span>
+            <span>Neutral</span>
+            <span>Agree</span>
+            <span>Strongly Agree</span>
+          </div>
+        </div>`;
+    });
+
+    pageDiv.innerHTML = inner;
+    pageArea.appendChild(pageDiv);
+    qPageIndex++;
+  }
+}
+buildPages();
+
+/* NAV, PROGRESS, PAGES */
+document.getElementById('nav').style.display = 'block';
+showPage(1);
+
+function showPage(n){
+  document.querySelectorAll('.wrap .card').forEach(c => {
+    if(c.id && c.id.startsWith('page-')) c.style.display = 'none';
+  });
+
+  if(n === 1) document.getElementById('page-1').style.display = 'block';
+  else document.getElementById(`page-${n}`).style.display = 'block';
+
+  currentPage = n;
+  updateNav();
+}
+
+function nextPage(){
+  if(currentPage === 1){ showPage(2); return; }
+
+  if(currentPage < totalPages){
+    if(!validatePage(currentPage)){ alert("Please answer all questions on this page."); return; }
+    showPage(currentPage + 1);
+    return;
+  }
+
+  if(currentPage === totalPages){
+    if(!validatePage(currentPage)){ alert("Please answer all questions."); return; }
+    computeAndShowResults();
+  }
+}
+
+function prevPage(){
+  if(currentPage === 1) return;
+  showPage(currentPage === 2 ? 1 : currentPage - 1);
+}
+
+function updateNav(){
+  const completed = Math.max(0, currentPage - 1);
+  const pct = Math.round((completed / (totalPages - 1)) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  const label = currentPage === 1 ? `Intro` : `Page ${currentPage-1} of ${pageCountForDots}`;
+  document.getElementById('pageLabel').textContent = label;
+
+  document.getElementById('backBtn').style.display = currentPage === 1 ? 'none' : 'inline-block';
+  document.getElementById('nextBtn').textContent = currentPage === totalPages ? 'Submit' : (currentPage === 1 ? 'Start' : 'Next');
+}
+
+function validatePage(num){
+  if(num === 1) return true;
+  const page = document.getElementById(`page-${num}`);
+  const qs = page.querySelectorAll('.question');
+  for(const q of qs){
+    const n = q.getAttribute('data-q');
+    const sel = page.querySelector(`input[name="q${n}"]:checked`);
+    if(!sel) return false;
+    responses[n] = Number(sel.value);
+  }
+  return true;
+}
+
+/* RESULTS */
+function computeAndShowResults(){
+  validatePage(totalPages);
+
+  const scores = {};
+  for(const style in SCORING){
+    let total = 0;
+    SCORING[style].forEach(i => total += responses[i]);
+    scores[style] = Number((total / SCORING[style].length).toFixed(2));
+  }
+
+  const keys = Object.keys(scores);
+  let dominant = keys[0];
+  keys.forEach(k => { if(scores[k] > scores[dominant]) dominant = k; });
+
+  document.getElementById('nav').style.display = 'none';
+  document.querySelectorAll('.wrap > .card, #page-area .card').forEach(e => { if(e.id !== 'resultsCard') e.style.display = 'none'; });
+  document.getElementById('resultsCard').style.display = 'block';
+
+  const numeric = document.getElementById('numericScores');
+  numeric.innerHTML = `<div style="font-weight:700; margin-bottom:8px;">Numeric scores</div>`;
+  keys.forEach(k => numeric.innerHTML += `
+    <div style="display:flex; justify-content:space-between;">
+      <div>${k}</div>
+      <div style="font-weight:800">${scores[k]}</div>
+    </div>`);
+
+  document.getElementById('dominantStyle').innerHTML =
+    `Dominant style: <span style="font-weight:900; color:var(--accent1)">${dominant}</span>`;
+
+  setTimeout(() => {
+    const ctx = document.getElementById('resultsChart').getContext('2d');
+    if(window._rocii) window._rocii.destroy();
+    window._rocii = new Chart(ctx, {
+      type:'radar',
+      data:{
+        labels:keys,
+        datasets:[{
+          label:'Average (1-5)',
+          data: keys.map(k=>scores[k]),
+          backgroundColor:'rgba(125,211,252,0.28)',
+          borderColor:'rgba(100,160,200,1)',
+          pointBackgroundColor:'rgba(100,160,200,1)',
+          borderWidth:2
+        }]
+      },
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        scales:{ r:{ beginAtZero:true, min:0, max:5, ticks:{ stepSize:1 } }},
+        plugins:{ legend:{ display:false } },
+        elements:{ line:{ tension:0.25 }}
+      }
+    });
+  }, 140);
+
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+showPage(1);
+</script>
+</body>
+</html>
+
